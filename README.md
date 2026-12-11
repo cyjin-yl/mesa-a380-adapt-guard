@@ -1,3 +1,14 @@
+# mesa-a380-adapt-guard
+
+Mesa patches for the Intel Arc A380 (DG2) workstation. One fix per branch; the branch name is the Mesa baseline version the patch applies to. Each branch is self-contained (README + patch + call-sites audit). **USE AT YOUR OWN RISK** — see each branch's README for verification status.
+
+| Branch | Fix | Baseline |
+|---|---|---|
+| `mesa-26.2.4` | `iris_bo_map()` NULL-return guard | Mesa 26.2.4 |
+| `mesa-26.2.8` | WSI NULL-swapchain guard for `wsi_common_acquire_next_image2()` (ptyxis/GTK4 resize SEGV) | Mesa 26.2.8 |
+
+---
+
 # Mesa Iris: `iris_bo_map()` NULL-return guard patch
 
 > **Authored by Qwen3.8 27B** (an LLM), with the owner directing and verifying on real hardware.
