@@ -1,0 +1,148 @@
+{
+  "audit": "every VK_FROM_HANDLE(wsi_swapchain, ...) site in src/vulkan/wsi/wsi_common.c (Mesa 26.2.8). VK_FROM_HANDLE is a direct pointer cast (wsi_common.h:297), so a client passing VK_NULL_HANDLE yields NULL and the next member dereference segfaults. This patch guards only the proven crash site.",
+  "baseline": "mesa 26.2.8 (Fedora 45 build, matches doesworkstation VM100)",
+  "proven_crash": "ptyxis maximize -> wsi_common_acquire_next_image2, fault at NULL+0x2d0 (offset of swapchain->acquire_next_image), 8 identical cores 2026-12-11",
+  "upstream_main_status": "wsi_common_acquire_next_image2 byte-identical on main (checked 2026-12-12), still unguarded; no open GitLab issue filed yet",
+  "sites": [
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_GetRefreshCycleDurationGOOGLE",
+      "line": 1329,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_GetPastPresentationTimingGOOGLE",
+      "line": 1349,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_DestroySwapchainKHR",
+      "line": 1570,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_ReleaseSwapchainImagesKHR",
+      "line": 1588,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_GetPastPresentationTimingEXT",
+      "line": 1944,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_GetSwapchainTimingPropertiesEXT",
+      "line": 2115,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_SetSwapchainPresentTimingQueueSizeEXT",
+      "line": 2134,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_get_memory",
+      "line": 2167,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_GetSwapchainImagesKHR",
+      "line": 2179,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_acquire_next_image2",
+      "line": 2281,
+      "risk": "THE FIELD CRASH: client (GTK4 GSk resize path) passes VK_NULL_HANDLE swapchain to vkAcquireNextImageKHR; NULL+0x2d0 SEGV at swapchain->acquire_next_image deref",
+      "fix": "GUARDED by this patch: return VK_ERROR_OUT_OF_DATE_KHR (client recreates swapchain next frame; matches WSI backends' retired-chain response)"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_queue_present",
+      "line": 2453,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_queue_present",
+      "line": 2534,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_queue_present",
+      "line": 2617,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_queue_present",
+      "line": 2702,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_queue_present",
+      "line": 2794,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_queue_present",
+      "line": 2851,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_common_create_swapchain_image",
+      "line": 2966,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_WaitForPresentKHR",
+      "line": 3655,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_WaitForPresent2KHR",
+      "line": 3664,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    },
+    {
+      "file": "src/vulkan/wsi/wsi_common.c",
+      "function": "wsi_SetHdrMetadataEXT",
+      "line": 3742,
+      "risk": "same NULL-swapchain deref pattern if a client passes VK_NULL_HANDLE / freed handle; no field crash observed at this site",
+      "fix": "left unguarded to keep the patch minimal; guard identically if a field crash appears here"
+    }
+  ]
+}

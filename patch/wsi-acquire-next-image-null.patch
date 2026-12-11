@@ -1,0 +1,19 @@
+--- a/src/vulkan/wsi/wsi_common.c
++++ b/src/vulkan/wsi/wsi_common.c
+@@ -2281,6 +2281,16 @@
+    VK_FROM_HANDLE(wsi_swapchain, swapchain, pAcquireInfo->swapchain);
+    VK_FROM_HANDLE(vk_device, device, _device);
+ 
++   /* A NULL swapchain handle here is undefined behavior per the Vulkan spec
++    * (clients must not pass VK_NULL_HANDLE), but it is observed in the wild:
++    * GTK4's Vulkan renderer acquires with a NULL swapchain while a resize is
++    * recreating the swapchain, and the member dereference below segfaults.
++    * Report out-of-date instead so clients recreate the swapchain on the next
++    * frame, matching the retired-swapchain response of the WSI backends.
++    */
++   if (swapchain == NULL)
++      return VK_ERROR_OUT_OF_DATE_KHR;
++
+    VkResult result = swapchain->acquire_next_image(swapchain, pAcquireInfo,
+                                                    pImageIndex);
+    if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
